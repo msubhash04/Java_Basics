@@ -32,6 +32,5 @@ public class Challenge_032 {
 
         System.out.println(list);
 
-
     }
 }

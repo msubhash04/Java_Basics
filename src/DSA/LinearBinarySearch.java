@@ -51,7 +51,7 @@ public class LinearBinarySearch {
             } else if (nums[mid]<target) {
                 start = mid+1;
             } else {
-                end = end - 1;
+                end = mid - 1;
             }
         }
         System.out.println("The steps taken by Binary Search is  : "+steps);

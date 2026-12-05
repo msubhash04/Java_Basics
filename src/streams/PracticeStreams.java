@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 
 public class PracticeStreams {
     public static void main(String[] args) {
-        List<Integer> numbers = Arrays.asList(1,2,3,4,5,6,7,8,9,10);
+//        List<Integer> numbers = Arrays.asList(1,2,3,4,5,6,7,8,9,10);
 //        //Filter Even numbers from the list...
 //        List<Integer> result = numbers.stream().filter(n->n%2==0).toList();
 //        System.out.println("The list of elements after filter : "+result);
@@ -52,11 +52,25 @@ public class PracticeStreams {
         //System.out.println("The maximum number in the list is : "+maxNum);
 
 
-        int[] arr = {1,2,3,4,5};
+//        int[] arr = {1,2,3,4,5};
+//
+//        //Using the streams...
+//        int[] reversedArray = IntStream.range(0, arr.length).map(i -> arr[arr.length - 1 - i]).toArray();
+//        System.out.println(Arrays.toString(reversedArray));
 
-        //Using the streams...
-        int[] reversedArray = IntStream.range(0, arr.length).map(i -> arr[arr.length - 1 - i]).toArray();
-        System.out.println(Arrays.toString(reversedArray));
+
+        //Given a list of integers compute the average of every 3 elements sliding window...
+        List<Integer> numbers = Arrays.asList(4,8,15,16,23,42);
+        int window = 5;
+
+        List<List<Integer>> listOfWindow = IntStream.range(0, numbers.size() - (window - 1)).mapToObj(i -> numbers.subList(i, window + i)).toList();
+        System.out.println(listOfWindow);
+
+        List<Double> list = listOfWindow.stream().map(w -> w.stream()
+                .mapToInt(Integer::intValue)
+                .average()
+                .orElse(0.0)).toList();
+        System.out.println(list);
 
 
     }

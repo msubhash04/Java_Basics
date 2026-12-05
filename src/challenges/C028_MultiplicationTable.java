@@ -16,6 +16,10 @@ public class C028_MultiplicationTable {
         input.close();
     }
 
+    /**
+     * This function will prints the table of the input.
+     * @param number
+     */
     public static void multiplicationTablePrint(int number)
     {
         int i = 1;

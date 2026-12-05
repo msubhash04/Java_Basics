@@ -16,8 +16,16 @@ public class Challenge_026 {
 
         Map<String, Optional<Emploed>> result = emploedList.stream().collect(Collectors.groupingBy(Emploed::getDepartment,Collectors.maxBy(Comparator.comparing(Emploed::getSalary))));
         //System.out.println("The result :  "+result);
+        Map<String, Optional<Emploed>> min = emploedList.stream().collect(Collectors.groupingBy(Emploed::getDepartment, Collectors.minBy(Comparator.comparing(Emploed::getSalary))));
 
+        System.out.println("The maximum salary of each department as follows");
+        //Finding the maximum salary by each department...
         result.forEach((k,v) -> {
+            System.out.println(k+"  -  "+v.stream().toList());
+        });
+        System.out.println("The minimum slary of each department as follows");
+        //Finding the minimum salary by each department...
+        min.forEach((k,v) -> {
             System.out.println(k+"  -  "+v.stream().toList());
         });
     }

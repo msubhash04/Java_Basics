@@ -1,6 +1,7 @@
 package streams;
 
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.function.Function;
@@ -21,5 +22,10 @@ public class Challenge_034 {
         List<Map.Entry<String, Long>> list = stream.entrySet().stream().sorted(Map.Entry.<String, Long>comparingByValue().reversed()).limit(3).toList();
 
         System.out.println(list);           //[java=3, is=2, greate=1]
+
+        String res = Arrays.stream(paragraph.toLowerCase().replaceAll("[^a-z\\s]", "").split(" "))
+                .max(Comparator.comparing(String::length)).orElse("");
+        System.out.println(res);
+
     }
 }

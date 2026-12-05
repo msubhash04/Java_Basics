@@ -3,6 +3,10 @@ package challenges;
 import java.util.Scanner;
 
 public class C018_LeapYear {
+    /**
+     * This program will tells us that weather the entered year is leap year or not.
+     * @param args
+     */
     public static void main(String[] args) {
         //Write a JAVA program to determine weather thr year is Leap Year or Not...
         Scanner input = new Scanner(System.in);
